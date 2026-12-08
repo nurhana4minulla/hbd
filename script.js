@@ -294,20 +294,6 @@ video.addEventListener('error', () => {
   video.style.display = 'none';
 });
 
-video.addEventListener('loadedmetadata', () => {
-  // Video found — try autoplay
-  const playPromise = video.play();
-  if (playPromise !== undefined) {
-    playPromise.then(() => {
-      // Autoplay succeeded
-      playOverlay.classList.add('hidden');
-    }).catch(() => {
-      // Autoplay blocked — show overlay
-      playOverlay.classList.remove('hidden');
-    });
-  }
-});
-
 playOverlay.addEventListener('click', () => {
   video.play();
   playOverlay.classList.add('hidden');
